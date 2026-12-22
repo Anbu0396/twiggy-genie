@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twiggy Genie — Food Ordering over MCP</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f6f7f9; color: #1a1a1a; }
+    header { background: #fc8019; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    .container { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; max-width: 1200px; margin: 16px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 16px; display: flex; flex-direction: column; }
+    #messages { height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+    .msg { padding: 10px 12px; border-radius: 8px; max-width: 85%; white-space: pre-wrap; line-height: 1.4; font-size: 0.94rem; }
+    .user { align-self: flex-end; background: #fc8019; color: #fff; }
+    .assistant { align-self: flex-start; background: #f0f2f5; color: #1a1a1a; }
+    .input-row { display: flex; gap: 8px; margin-top: 12px; }
+    input, select, button { padding: 9px 12px; border-radius: 6px; border: 1px solid #d0d5dd; font-size: 0.92rem; }
+    .input-row input { flex: 1; }
+    button { background: #fc8019; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button:hover { opacity: 0.92; }
+    .profile-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .trace-item { font-size: 0.8rem; background: #f8f9fb; border-left: 3px solid #fc8019; padding: 6px 8px; margin-bottom: 6px; border-radius: 4px; overflow-x: auto; }
+    .cart-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+    @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Twiggy Genie — MCP Food Assistant</h1>
+    <span id="status">Not connected</span>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <div class="profile-bar">
+        <select id="diet">
+          <option value="veg">Veg</option>
+          <option value="jain">Jain</option>
+          <option value="eggetarian">Eggetarian</option>
+          <option value="nonveg">Non-Veg</option>
+        </select>
+        <input id="allergens" placeholder="Allergens (e.g. peanut,dairy)" style="width:190px;" />
+        <select id="city">
+          <option>Bengaluru</option><option>Mumbai</option><option>Delhi</option>
+          <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+        </select>
+        <input id="budget" type="number" value="500" style="width:90px;" />
+        <button onclick="startSession()">Start / Reset Session</button>
+      </div>
+
+      <div id="messages"></div>
+
+      <div class="input-row">
+        <input id="prompt" placeholder='Try: "order something spicy under 300, no peanuts"' onkeydown="if(event.key==='Enter') sendMessage()" />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div class="card">
+        <h3 style="margin:0 0 8px 0;">Live Cart</h3>
+        <div id="cart"><em>Cart is empty</em></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px 0;">Tool Call Trace</h3>
+        <div id="trace"><em>No tool calls yet</em></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let token = null;
+    let history = [];
+
+    function addMsg(role, text) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.textContent = text;
+      const box = document.getElementById('messages');
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderCart(cart) {
+      const el = document.getElementById('cart');
+      if (!cart || !cart.items || cart.items.length === 0) {
+        el.innerHTML = '<em>Cart is empty</em>';
+        return;
+      }
+      el.innerHTML = cart.items.map(i =>
+        `<div class="cart-item"><span>${i.quantity}x ${i.name}</span><strong>₹${i.line_total}</strong></div>`
+      ).join('') +
+      `<div class="cart-item"><span>Delivery Fee</span><span>₹${cart.delivery_fee}</span></div>` +
+      `<div class="cart-item"><strong>Total (${cart.eta_minutes} min ETA)</strong><strong>₹${cart.total_amount}</strong></div>`;
+    }
+
+    function renderTrace(trace) {
+      const el = document.getElementById('trace');
+      if (!trace || trace.length === 0) return;
+      el.innerHTML = trace.map(t =>
+        `<div class="trace-item"><strong>#${t.step} ${t.tool}</strong> (${t.latency_ms}ms)<br><code>${JSON.stringify(t.args)}</code></div>`
+      ).join('');
+    }
+
+    async function startSession() {
+      const diet = document.getElementById('diet').value;
+      const allergens = document.getElementById('allergens').value.split(',').map(s => s.trim()).filter(Boolean);
+      const city = document.getElementById('city').value;
+      const budget = parseInt(document.getElementById('budget').value || '500', 10);
+
+      const res = await fetch('/api/eval/token', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({diet, allergens, city, budget}),
+      });
+      const data = await res.json();
+      token = data.token;
+      history = [];
+      document.getElementById('messages').innerHTML = '';
+      document.getElementById('trace').innerHTML = '<em>No tool calls yet</em>';
+      renderCart(null);
+      document.getElementById('status').textContent = `Active (${diet}, ${city})`;
+      addMsg('assistant', `Hi! I'm Genie. Connected for ${city} (${diet}${allergens.length ? ', avoid: ' + allergens.join(', ') : ''}). What would you like to eat?`);
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('prompt');
+      const text = input.value.trim();
+      if (!text) return;
+      if (!token) await startSession();
+      input.value = '';
+      addMsg('user', text);
+
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token},
+        body: JSON.stringify({message: text, history}),
+      });
+      const data = await res.json();
+      addMsg('assistant', data.reply);
+      history.push({role: 'user', content: text}, {role: 'assistant', content: data.reply});
+      renderCart(data.cart);
+      renderTrace(data.tool_trace);
+    }
+  </script>
+</body>
+</html>

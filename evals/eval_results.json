@@ -1,0 +1,328 @@
+{
+  "total_evaluated": 25,
+  "passed": 25,
+  "pass_rate_pct": 100.0,
+  "constraint_violations": 0,
+  "avg_tool_calls": 2.8,
+  "avg_latency_ms": 7627.4,
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 3977.2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart"
+      ],
+      "cart_total": 305.0,
+      "latency_ms": 4063.9,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 5873.3,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 376.0,
+      "latency_ms": 13234.5,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "tools": [
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 4443.2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "tools": [
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 4103.9,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "tools": [],
+      "cart_total": 0.0,
+      "latency_ms": 3548.7,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 497.0,
+      "latency_ms": 12581.9,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 12948.6,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 3772.2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "tools": [
+        "view_cart"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 1577.1,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 6173.8,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "tools": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 8866.6,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 266.0,
+      "latency_ms": 11733.8,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 16667.2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 10588.6,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 2814.2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "tools": [],
+      "cart_total": 0.0,
+      "latency_ms": 3523.5,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "tools": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 7704.7,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 6648.1,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart"
+      ],
+      "cart_total": 266.0,
+      "latency_ms": 8829.6,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 607.0,
+      "latency_ms": 14352.6,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 5055.8,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 15808.0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "tools": [
+        "view_cart"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 1793.4,
+      "issues": [],
+      "passed": true
+    }
+  ]
+}
