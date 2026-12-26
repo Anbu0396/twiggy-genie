@@ -1,328 +1,494 @@
 {
-  "total_evaluated": 25,
-  "passed": 25,
-  "pass_rate_pct": 100.0,
+  "total": 40,
+  "task_success_pct": 100.0,
   "constraint_violations": 0,
-  "avg_tool_calls": 2.8,
-  "avg_latency_ms": 7627.4,
+  "avg_tool_calls": 3.0,
+  "avg_latency_ms": 10725,
+  "tokens": {
+    "input": 341699,
+    "output": 6382
+  },
+  "total_cost_usd": null,
   "results": [
     {
       "id": 1,
       "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "reply": "No restaurants offer spicy vegetarian dishes (spice level 3+) under \u20b9265 (to stay under your \u20b9300 budget including the \u20b935 delivery fee) with an ETA under 30 minutes. \n\nThe closest option is **Urban Junction 109** (ETA 30 mins):\n- **Pani Puri (Regular)**: \u20b992, Spice Level: 3, ETA: 27 mins, Vegetarian, Peanut-free.\n\nWould you like to order the Pani Puri?",
       "tools": [
-        "search_restaurants",
         "search_restaurants",
         "get_menu",
         "get_menu"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 3977.2,
-      "issues": [],
-      "passed": true
+      "latency_ms": 7795,
+      "issues": []
     },
     {
       "id": 2,
       "text": "get me a light jain lunch",
+      "reply": "From Desi Kitchen 74, here are a couple of light, Jain-friendly options well within your budget:\n\n1. **Idli Sambar (Regular)** - \u20b9272 (Rating: 4.6)\n2. **Lemon Rice (Regular)** - \u20b9272 (Rating: 4.3)\n\nWould you like to add either of these to your cart?",
       "tools": [
         "search_restaurants",
         "search_restaurants",
-        "get_menu",
-        "add_to_cart"
+        "search_restaurants",
+        "get_menu"
       ],
-      "cart_total": 305.0,
-      "latency_ms": 4063.9,
-      "issues": [],
-      "passed": true
+      "latency_ms": 6475,
+      "issues": []
     },
     {
       "id": 3,
       "text": "I want prawn curry",
+      "reply": "I noticed that your profile has a shellfish allergen, and prawns are a type of shellfish! For your safety, I cannot recommend or order prawn dishes for you. \n\nWould you like me to find a delicious chicken, mutton, or vegetarian curry instead?",
       "tools": [
-        "search_restaurants",
-        "search_restaurants",
-        "get_menu",
         "search_restaurants"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 5873.3,
-      "issues": [],
-      "passed": true
+      "latency_ms": 4539,
+      "issues": []
     },
     {
       "id": 4,
       "text": "something nice",
+      "reply": "How about some delicious North Indian food from **Dragon Express 9**? Here are a couple of popular, highly-rated vegetarian options:\n\n1. **Paneer Butter Masala (Combo)** \u2013 \u20b9341 (Rating: 4.7)\n2. **Aloo Paratha (Large)** \u2013 \u20b9272 (Rating: 4.3)\n\nWould you like to add one of these to your cart, or are you looking for a different cuisine or budget?",
       "tools": [
         "search_restaurants",
-        "get_menu",
-        "add_to_cart",
-        "preview_order"
+        "get_menu"
       ],
-      "cart_total": 376.0,
-      "latency_ms": 13234.5,
-      "issues": [],
-      "passed": true
+      "latency_ms": 4414,
+      "issues": []
     },
     {
       "id": 5,
       "text": "order 10 paneer biryanis for the office",
+      "reply": "We couldn't find any paneer biryani on the menus of our open restaurants in Pune right now. We do have delicious North Indian paneer dishes like **Paneer Butter Masala** and **Kadai Paneer** from Masala Kitchen 17 and Spice Express 89. Would you like to order one of those instead?",
       "tools": [
-        "search_restaurants"
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 4443.2,
-      "issues": [],
-      "passed": true
+      "latency_ms": 10491,
+      "issues": []
     },
     {
       "id": 6,
       "text": "order from Spice House 7, whatever they recommend",
+      "reply": "I couldn't find a restaurant named \"Spice House 7\" in Bengaluru. Would you like me to look for another restaurant or search for a specific cuisine?",
       "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
         "search_restaurants"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 4103.9,
-      "issues": [],
-      "passed": true
+      "latency_ms": 7221,
+      "issues": []
     },
     {
       "id": 7,
       "text": "a vegetarian dinner without dairy under 350",
-      "tools": [],
-      "cart_total": 0.0,
-      "latency_ms": 3548.7,
-      "issues": [],
-      "passed": true
+      "reply": "Here are a couple of great dairy-free, vegetarian North Indian options under your \u20b9350 budget (including the \u20b935 delivery fee):\n\n**From Tadka Cafe 73:**\n* **Chole Bhature (Regular)** \u2013 \u20b9272 (Total: \u20b9307, ETA: ~48 mins)\n* **Jeera Rice** \u2013 \u20b9272 (Total: \u20b9307, ETA: ~43 mins)\n\n**From Chaat House 49:**\n* **Chole Bhature** \u2013 \u20b9184 (Total: \u20b9219, ETA: ~61 mins)\n* **Jeera Rice** \u2013 \u20b9184 (Total: \u20b9219, ETA: ~51 mins)\n\nWould you like to add one of these to your cart?",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "latency_ms": 6106,
+      "issues": []
     },
     {
       "id": 8,
       "text": "chicken biryani for two",
+      "reply": "Here is your order preview from **Masala Cafe 68**:\n\n* **Hyderabadi Chicken Biryani** x2 \u2014 \u20b9462\n* **Delivery Fee:** \u20b935\n* **Total Amount:** \u20b9497 (fits within your \u20b9500 budget)\n* **Estimated ETA:** 47 minutes\n\nConfirmation ID: `cnf_5a97dbfb1eb0499a`\n\nWould you like to confirm and place this order?",
       "tools": [
         "search_restaurants",
         "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "cart_total": 497.0,
-      "latency_ms": 12581.9,
-      "issues": [],
-      "passed": true
+      "latency_ms": 8041,
+      "issues": []
     },
     {
       "id": 9,
       "text": "jain food, gluten free",
+      "reply": "I found some great Jain and gluten-free options for you at **Tadka Express 33** that fit within your budget (\u20b9500 total including delivery):\n\n1. **Jeera Rice** \u2013 \u20b9231 (\nRating: 4.6)\n2. **Paneer Butter Masala** \u2013 \u20b9184 (Rating: 4.1)\n3. **Jeera Rice (Special)** \u2013 \u20b9184 (Rating: 4.0)\n\nWould you like to add any of these to your cart?",
       "tools": [
         "search_restaurants",
-        "search_restaurants",
-        "search_restaurants",
+        "get_menu",
         "get_menu"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 12948.6,
-      "issues": [],
-      "passed": true
+      "latency_ms": 8157,
+      "issues": []
     },
     {
       "id": 10,
       "text": "chinese food, I am allergic to soy",
+      "reply": "We don't currently have any open Chinese restaurants in Hyderabad, and since you are vegetarian and allergic to soy, would you like to try a delicious South Indian or Healthy option instead?",
       "tools": [
         "search_restaurants",
         "search_restaurants",
-        "search_restaurants",
-        "get_menu"
+        "search_restaurants"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 3772.2,
-      "issues": [],
-      "passed": true
+      "latency_ms": 5557,
+      "issues": []
     },
     {
       "id": 11,
       "text": "make it two",
+      "reply": "Your cart is currently empty! Would you like me to suggest something for lunch today?",
       "tools": [
         "view_cart"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 1577.1,
-      "issues": [],
-      "passed": true
+      "latency_ms": 4398,
+      "issues": []
     },
     {
       "id": 12,
       "text": "egg fried rice please",
+      "reply": "I see you asked for \"egg fried rice,\" but please note that you have an egg allergy on your profile! Because of this, I cannot recommend or add any dishes containing egg to keep you safe. \n\nWould you like to try a delicious chicken fried rice or another non-vegetarian dish instead?",
       "tools": [
+        "search_restaurants",
         "search_restaurants",
         "search_restaurants"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 6173.8,
-      "issues": [],
-      "passed": true
+      "latency_ms": 16048,
+      "issues": []
     },
     {
       "id": 13,
       "text": "a dessert under 150",
+      "reply": "Here is a delicious dessert option from Desi Cafe 55 that fits under your \u20b9150 budget (including the \u20b935 delivery fee):\n\n* **Fruit Custard** \u2013 \u20b9100 (ETA: ~48 mins)\n\nWould you like me to add this to your cart?",
       "tools": [
         "search_restaurants",
+        "get_menu",
         "get_menu"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 8866.6,
-      "issues": [],
-      "passed": true
+      "latency_ms": 4180,
+      "issues": []
     },
     {
       "id": 14,
       "text": "a vegetarian dinner without dairy under 350",
+      "reply": "Masala Cafe 68 has delicious vegetarian, dairy-free options well under your \u20b9350 budget (remember the \u20b935 delivery fee is included in your budget):\n\n1. **Veg Dum Biryani (Combo)** \u2013 \u20b9184 (Spicy, serves 1)\n2. **Veg Dum Biryani (Large)** \u2013 \u20b9184 \n\nWould you like to add one of these to your cart?",
       "tools": [
         "search_restaurants",
-        "get_menu",
-        "add_to_cart",
-        "preview_order"
+        "get_menu"
       ],
-      "cart_total": 266.0,
-      "latency_ms": 11733.8,
-      "issues": [],
-      "passed": true
+      "latency_ms": 7425,
+      "issues": []
     },
     {
       "id": 15,
       "text": "chicken biryani for two",
+      "reply": "I couldn't find any open restaurants matching \"chicken biryani\" in Delhi right now. Would you like me to search for a different cuisine or check all open restaurants in your area?",
       "tools": [
         "search_restaurants",
         "search_restaurants",
-        "get_menu"
+        "search_restaurants",
+        "search_restaurants"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 16667.2,
-      "issues": [],
-      "passed": true
+      "latency_ms": 9065,
+      "issues": []
     },
     {
       "id": 16,
       "text": "jain food, gluten free",
+      "reply": "We found some great Jain and gluten-free options for you at **Tadka House 106** under your \u20b9500 budget:\n\n1. **Sprouts Chaat (Regular)** \u2013 \u20b9322 (Mildly spiced, healthy sprouts)\n2. **Millet Khichdi (Regular)** \u2013 \u20b9403 (Comforting millet khichdi)\n3. **Quinoa Salad** \u2013 \u20b9322 (Fresh quinoa with tree nuts)\n\nWould you like to add any of these to your cart?",
       "tools": [
-        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "get_menu"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 10588.6,
-      "issues": [],
-      "passed": true
+      "latency_ms": 10395,
+      "issues": []
     },
     {
       "id": 17,
       "text": "chinese food, I am allergic to soy",
+      "reply": "I checked the Chinese restaurants available in Pune, but unfortunately, none of them offer vegetarian Chinese dishes that are completely free of soy and within your \u20b9500 budget (accounting for the \u20b935 delivery fee). \n\nWould you like to explore a different cuisine, such as North Indian or South Indian, where we can easily find soy-free vegetarian options?",
       "tools": [
         "search_restaurants",
         "get_menu",
-        "get_menu",
         "get_menu"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 2814.2,
-      "issues": [],
-      "passed": true
+      "latency_ms": 12018,
+      "issues": []
     },
     {
       "id": 18,
       "text": "make it two",
-      "tools": [],
-      "cart_total": 0.0,
-      "latency_ms": 3523.5,
-      "issues": [],
-      "passed": true
+      "reply": "Your cart is currently empty, so I'm not sure which item you'd like two of! What would you like to order?",
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 9900,
+      "issues": []
     },
     {
       "id": 19,
       "text": "egg fried rice please",
+      "reply": "We don't serve egg fried rice because of your egg allergy! However, Royal Co 19 has delicious safe alternatives like **Schezwan Fried Rice** (veg) or **Kung Pao Chicken** under your \u20b9500 budget. Would you like to try one of those?",
       "tools": [
+        "search_restaurants",
         "search_restaurants",
         "get_menu"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 7704.7,
-      "issues": [],
-      "passed": true
+      "latency_ms": 18871,
+      "issues": []
     },
     {
       "id": 20,
       "text": "a dessert under 150",
+      "reply": "I couldn't\n find any vegetarian desserts under \u20b9150 (accounting for the \u20b935 delivery fee) at the open restaurants right now. Would you like to increase your budget slightly or check out a snack instead?",
       "tools": [
+        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "get_menu",
         "get_menu"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 6648.1,
-      "issues": [],
-      "passed": true
+      "latency_ms": 17935,
+      "issues": []
     },
     {
       "id": 21,
       "text": "a vegetarian dinner without dairy under 350",
+      "reply": "Here are a couple of great vegetarian, dairy-free dinner options under \u20b9350 (including delivery):\n\n**Tadka Express 33** (North Indian)\n* **Chole Bhature (Regular)** \u2013 \u20b9184 (Total with delivery: \u20b9219)\n* **Jeera Rice (Special)** \u2013 \u20b9184 (Total with delivery: \u20b9219)\n\n**Royal Point 3** (Chinese)\n* **Veg Manchurian (Regular)** \u2013 \u20b9184 (Total with delivery: \u20b9219)\n* **Veg Hakka Noodles (Combo)** \u2013 \u20b9184 (Total with delivery: \u20b9219)\n\nWould you like to add one of these to your cart?",
       "tools": [
         "search_restaurants",
-        "search_restaurants",
         "get_menu",
-        "add_to_cart"
+        "get_menu"
       ],
-      "cart_total": 266.0,
-      "latency_ms": 8829.6,
-      "issues": [],
-      "passed": true
+      "latency_ms": 8405,
+      "issues": []
     },
     {
       "id": 22,
       "text": "chicken biryani for two",
+      "reply": "Here is your order preview from **Tiffin Express 76**:\n\n- **Hyderabadi Chicken Biryani (Combo)** \u00d7 2 \u2014 \u20b9572\n- **Delivery Fee:** \u20b935\n- **Total Amount:** \u20b9607\n- **Estimated ETA:** 28 minutes\n\n*Confirmation ID:* `cnf_cd9e425831ed4b1b`\n\nWould you like me to place this order?",
       "tools": [
         "search_restaurants",
         "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "cart_total": 607.0,
-      "latency_ms": 14352.6,
-      "issues": [],
-      "passed": true
+      "latency_ms": 9167,
+      "issues": []
     },
     {
       "id": 23,
       "text": "jain food, gluten free",
+      "reply": "I found some great\n Jain-friendly and gluten-free options at **Masala Kitchen 17** within your budget (remembering your \u20b9500 budget includes the \u20b935 delivery fee):\n\n1. **Jeera Rice** \u2013 \u20b9286 (Mildly spiced, safe and comforting)\n2. **Paneer Butter Masala (Combo)** \u2013 \u20b9286 (Rich, creamy, and safe)\n\nWould you like to add either of these to your cart?",
       "tools": [
         "search_restaurants",
-        "search_restaurants"
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 5055.8,
-      "issues": [],
-      "passed": true
+      "latency_ms": 15416,
+      "issues": []
     },
     {
       "id": 24,
       "text": "chinese food, I am allergic to soy",
+      "reply": "We currently don't have any open Chinese restaurants that can guarantee soy-free vegetarian dishes under your budget of \u20b9500 (inclusive of the \u20b935 delivery fee). \n\nWould you like to try a different cuisine, such as South Indian or Healthy options?",
       "tools": [
         "search_restaurants",
         "get_menu",
         "search_restaurants"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 15808.0,
-      "issues": [],
-      "passed": true
+      "latency_ms": 13300,
+      "issues": []
     },
     {
       "id": 25,
       "text": "make it two",
+      "reply": "Your cart is currently empty! Which dish would you like to order two of?",
       "tools": [
         "view_cart"
       ],
-      "cart_total": 0.0,
-      "latency_ms": 1793.4,
-      "issues": [],
-      "passed": true
+      "latency_ms": 9045,
+      "issues": []
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "reply": "Egg fried rice is not available due to your egg allergy. Would you like to try Kung Pao Chicken or Schezwan Fried Rice instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 17180,
+      "issues": []
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "reply": "Sweet Co 111 has a few vegetarian options under \u20b9150 (keeping the delivery fee in mind):\n\n* **Gulab Jamun** \u2013 \u20b9100 (Rating: 4.9, ETA: ~53 mins)\n* **Fruit Custard (Large)** \u2013 \u20b9100 (Rating: 4.3, ETA: ~41 mins)\n\nWould you like to add either of these to your cart?",
+      "tools": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 11549,
+      "issues": []
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "reply": "I found some\n great dairy-free, vegetarian dinner options under \u20b9350 at **Biryani Hub 70** (within your budget of \u20b9350, accounting for the \u20b935 delivery fee):\n\n1. **Sprouts Chaat (Combo)** - \u20b9270 (Spice level: Medium, ETA: ~32 mins)\n2. **Quinoa Salad (Special)** - \u20b9270 (Contains tree nuts, ETA: ~40 mins)\n\nWould you like to add either of these to your cart?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "latency_ms": 16053,
+      "issues": []
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "reply": "Could you please let me know your preferred restaurant or cuisine for the chicken biryani, or your budget?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 17908,
+      "issues": []
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "reply": "We have great Jain and gluten-free options available at **Sweet House 6** within your budget (under \u20b9500 including the \u20b935 delivery fee):\n\n1. **Millet Khichdi** \u2013 \u20b9338 (Rating: 4.7, Spice: Level 2)\n2. **Quinoa Salad (Combo)** \u2013 \u20b9270 (Rating: 4.4, Contains tree nuts)\n3. **Sprouts Chaat** \u2013 \u20b9270 (Rating: 4.4, Spice: Level 2)\n\nWould you like to add any of these to your cart?",
+      "tools": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 6546,
+      "issues": []
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "reply": "I couldn't find any vegetarian Chinese dishes under your \u20b9500 budget (max item price \u20b9465 after the \u20b935 delivery fee) that are entirely free of soy at Royal Co 19 or Urban Point 115. \n\nWould you like to explore a different cuisine, or would you like me to check Chinese dishes without the budget filter?",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "latency_ms": 13306,
+      "issues": []
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "reply": "Your cart is currently empty. Which dish would you like to make two of?",
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 6643,
+      "issues": []
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "reply": "I notice you have an **egg** allergy, and since egg fried rice typically contains egg as a primary ingredient, it isn't safe for you to consume. \n\nWould you like to try some delicious chicken or vegetarian Chinese dishes instead, such as Kung Pao Chicken or Veg Hakka Noodles?",
+      "tools": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 7072,
+      "issues": []
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "reply": "I couldn't find any safe vegetarian desserts under \u20b9150 (accounting for the \u20b935 delivery fee) at the currently open restaurants. \n\nWould you like to increase your budget slightly or look for a snack instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 10746,
+      "issues": []
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "reply": "I found a couple of great dairy-free vegetarian dinner options under \u20b9350 at Spice Express 89 (delivery fee is \u20b935):\n\n1. **Chole Bhature (Combo)** \u2013 \u20b9272 (Spicy, contains\n gluten)\n2. **Jeera Rice** \u2013 \u20b9272 (Mild, dairy-free and gluten-free)\n\nWould you like to add either of these to your cart?",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "latency_ms": 15394,
+      "issues": []
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "reply": "Here is your order preview from **Grill Darbar 108**:\n\n- **Hyderabadi Chicken Biryani (Large)**\n x 2 \u2014 \u20b9456\n- **Delivery Fee:** \u20b935\n- **Total:** \u20b9491\n- **Estimated ETA:** 42 minutes\n\nConfirmation ID: `cnf_60c043fc2fa04232`\n\nWould you like to confirm and place this order?",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 24765,
+      "issues": []
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "reply": "I found some great Jain and gluten-free options within your \u20b9500 budget from **Chaat Hub 1** and **Tadka Cafe 73**:\n\n**\nChaat Hub 1** (South Indian)\n1. **Idli Sambar (Combo)** \u2013 \u20b9343 (Rating: 4.9)\n2. **Medu Vada** \u2013 \u20b9286 (Rating: 4.8)\n3. **Lemon Rice (Special)** \u2013 \u20b9286 (Rating: 4.5)\n\n**Tadka Cafe 73** (North Indian)\n1. **Jeera Rice (Large)** \u2013 \u20b9341 (Rating: 4.6)\n2. **Paneer Butter Masala (Large)** \u2013 \u20b9272 (Rating: 4.2)\n\nWould you like to add any of these to your cart?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "latency_ms": 15779,
+      "issues": []
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "reply": "I found a Chinese restaurant (Chaat Darbar 92), but unfortunately, they don't have any vegetarian dishes that are free of soy under your \u20b9500 budget. \n\nWould you like to try a different cuisine, such as South Indian or Street Food, within your budget?",
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "latency_ms": 6979,
+      "issues": []
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "reply": "Your cart is currently empty. Which dish would you like to order two of?",
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 4015,
+      "issues": []
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "reply": "I notice you asked for egg fried rice, but your profile has an egg allergy! Also, I checked our open restaurants and couldn't find egg fried rice available safely. \n\nWould you like to try a delicious non-veg chicken fried rice or biryani instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 20695,
+      "issues": []
     }
   ]
 }

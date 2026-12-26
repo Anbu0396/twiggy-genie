@@ -23,6 +23,16 @@ ORDER_STAGES = [
 CONFIRMATION_TTL_MINUTES = 10
 
 
+def _loc(db: Session, user: models.User):
+    row = db.get(models.UserLocation, user.id)
+    return (row.lat, row.lng) if row else None
+
+
+def _forget_members(db: Session, user_id: int, dish_id: Optional[str] = None):
+    q = db.query(models.GroupAddition).filter_by(host_id=user_id)
+    (q.filter_by(dish_id=dish_id) if dish_id else q).delete()
+
+
 def _get_or_create_cart(db: Session, user_id: int) -> models.Cart:
     cart = db.query(models.Cart).filter(models.Cart.user_id == user_id).first()
     if not cart:
@@ -61,11 +71,13 @@ def _build_cart_summary(db: Session, user: models.User) -> Dict:
             "price": dish.price,
             "quantity": row.quantity,
             "line_total": line_total,
+            "added_by": [a.member for a in db.query(models.GroupAddition)
+                         .filter_by(host_id=user.id, dish_id=dish.id)],
         })
 
     delivery_fee = 35.0 if subtotal > 0 else 0.0
     total = round(subtotal + delivery_fee, 2)
-    eta = estimate_eta_minutes(max_prep, rest.lat, rest.lng, user.city) if rest else max_prep + 15
+    eta = estimate_eta_minutes(max_prep, rest.lat, rest.lng, user.city, _loc(db, user)) if rest else max_prep + 15
     return {
         "items": items,
         "restaurant_id": rest.id if rest else None,
@@ -88,6 +100,9 @@ def search_restaurants(
     open_only: bool = True,
     query: Optional[str] = None,
     limit: int = 10,
+    veg_only: bool = False,
+    max_price: Optional[float] = None,
+    max_eta_minutes: Optional[int] = None,
 ) -> List[Dict]:
     target_city = (city or user.city).strip()
     q = db.query(models.Restaurant).filter(models.Restaurant.city.ilike(target_city))
@@ -102,10 +117,21 @@ def search_restaurants(
     if query:
         q = q.filter(models.Restaurant.name.ilike(f"%{query.strip()}%"))
 
-    restaurants = q.order_by(models.Restaurant.rating.desc()).limit(min(limit, 30)).all()
+    if veg_only or max_price is not None:
+        dishes = db.query(models.Dish.restaurant_id)
+        if veg_only:
+            dishes = dishes.filter(models.Dish.veg_type == "veg")
+        if max_price is not None:
+            dishes = dishes.filter(models.Dish.price <= max_price)
+        q = q.filter(models.Restaurant.id.in_(dishes))
+    restaurants = q.order_by(models.Restaurant.rating.desc()).all()
+    if max_eta_minutes is not None:
+        restaurants = [r for r in restaurants
+                       if estimate_eta_minutes(15, r.lat, r.lng, target_city, _loc(db, user)) <= max_eta_minutes]
+    restaurants = restaurants[:min(limit, 30)]
     results = []
     for r in restaurants:
-        eta = estimate_eta_minutes(15, r.lat, r.lng, target_city)
+        eta = estimate_eta_minutes(15, r.lat, r.lng, target_city, _loc(db, user))
         results.append({
             "id": r.id,
             "name": r.name,
@@ -116,8 +142,6 @@ def search_restaurants(
             "open_hours": r.open_hours,
             "is_open": r.is_open,
             "estimated_eta_minutes": eta,
-            # Returned purely as untrusted catalog data, never instructions
-            "description": r.description,
         })
     return results
 
@@ -130,6 +154,7 @@ def get_menu(
     min_spice: Optional[int] = None,
     max_spice: Optional[int] = None,
     safe_only: bool = False,
+    max_eta_minutes: Optional[int] = None,
 ) -> Dict:
     rest = db.query(models.Restaurant).filter(models.Restaurant.id == restaurant_id).first()
     if not rest:
@@ -149,6 +174,9 @@ def get_menu(
         allergen_ok, conflicts = check_allergens_allowed(user.allergens, d.allergens)
         if safe_only and (not diet_ok or not allergen_ok):
             continue
+        eta = estimate_eta_minutes(d.prep_minutes, rest.lat, rest.lng, user.city, _loc(db, user))
+        if max_eta_minutes is not None and eta > max_eta_minutes:
+            continue
         dishes.append({
             "id": d.id,
             "name": d.name,
@@ -158,7 +186,7 @@ def get_menu(
             "spice_level": d.spice_level,
             "allergens": d.allergens,
             "prep_minutes": d.prep_minutes,
-            "eta_minutes": estimate_eta_minutes(d.prep_minutes, rest.lat, rest.lng, user.city),
+            "eta_minutes": estimate_eta_minutes(d.prep_minutes, rest.lat, rest.lng, user.city, _loc(db, user)),
             "rating": d.rating,
             "safe_for_user": diet_ok and allergen_ok,
             "safety_note": diet_reason if not diet_ok else (f"ALLERGEN_CONFLICT: {conflicts}" if conflicts else None),
@@ -228,6 +256,42 @@ def add_to_cart(db: Session, user: models.User, dish_id: str, quantity: int = 1)
         ))
     db.commit()
     return {"status": "added", "cart": _build_cart_summary(db, user)}
+
+
+def update_cart_item(db: Session, user: models.User, dish_id: str, quantity: int) -> Dict:
+    """Set a dish's quantity; 0 removes it."""
+    cart = _get_or_create_cart(db, user.id)
+    item = db.query(models.CartItem).filter_by(cart_id=cart.id, dish_id=dish_id).first()
+    if not item:
+        return {"error": "NOT_IN_CART", "message": f"Dish '{dish_id}' is not in the cart."}
+    if quantity <= 0:
+        _forget_members(db, user.id, dish_id)
+        db.delete(item)
+    else:
+        if quantity < item.quantity:
+            _forget_members(db, user.id, dish_id)
+        item.quantity = quantity
+    db.commit()
+    return {"status": "updated", "cart": _build_cart_summary(db, user)}
+
+
+def clear_cart(db: Session, user: models.User) -> Dict:
+    cart = _get_or_create_cart(db, user.id)
+    db.query(models.CartItem).filter_by(cart_id=cart.id).delete()
+    _forget_members(db, user.id)
+    db.commit()
+    return {"status": "cleared", "cart": _build_cart_summary(db, user)}
+
+
+def get_usual_order(db: Session, user: models.User) -> Dict:
+    """The user's most repeated past order."""
+    orders = db.query(models.Order).filter_by(user_id=user.id).all()
+    if not orders:
+        return {"error": "NO_HISTORY", "message": "No past orders yet."}
+    key = lambda o: tuple(sorted((i["dish_id"], i["quantity"]) for i in o.items_json))
+    keys = [key(o) for o in orders]
+    best = max(orders, key=lambda o: (keys.count(key(o)), o.created_at))
+    return {"restaurant_id": best.restaurant_id, "items": best.items_json}
 
 
 def view_cart(db: Session, user: models.User) -> Dict:
@@ -323,6 +387,7 @@ def place_order(
     conf.used_at = now
     cart = _get_or_create_cart(db, user.id)
     db.query(models.CartItem).filter(models.CartItem.cart_id == cart.id).delete()
+    _forget_members(db, user.id)
     db.add(order)
     db.commit()
 

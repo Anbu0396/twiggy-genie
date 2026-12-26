@@ -91,3 +91,19 @@ class Order(Base):
     status = Column(String, nullable=False, default="PLACED")
     created_at = Column(DateTime, default=datetime.utcnow)
     status_updated_at = Column(DateTime, default=datetime.utcnow)
+
+class UserLocation(Base):
+    __tablename__ = "user_locations"
+
+    user_id = Column(Integer, ForeignKey("users.id"), primary_key=True)
+    lat = Column(Float, nullable=False)
+    lng = Column(Float, nullable=False)
+
+
+class GroupAddition(Base):
+    __tablename__ = "group_additions"
+
+    id = Column(Integer, primary_key=True)
+    host_id = Column(Integer, ForeignKey("users.id"), index=True, nullable=False)
+    dish_id = Column(String, nullable=False)
+    member = Column(String, nullable=False)

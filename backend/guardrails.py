@@ -1,6 +1,7 @@
 import hashlib
 import json
 import math
+import re
 from typing import Iterable, List, Optional, Tuple
 
 # Approximate city centers for ETA distance calculation when user has no exact lat/lng
@@ -30,8 +31,11 @@ def estimate_eta_minutes(
     rest_lat: float,
     rest_lng: float,
     city: str,
+    location: Optional[Tuple[float, float]] = None,
 ) -> int:
     user_lat, user_lng = CITY_CENTERS.get(city.strip().lower(), (rest_lat, rest_lng))
+    if location and haversine_km(*location, user_lat, user_lng) <= 50:  # same city
+        user_lat, user_lng = location
     dist_km = haversine_km(rest_lat, rest_lng, user_lat, user_lng)
     # Assume ~20 km/h urban delivery speed (~3 min/km) + 5 min pickup buffer, capped reasonably
     travel_min = min(40, max(5, round(dist_km * 3) + 5))
@@ -65,6 +69,23 @@ def check_allergens_allowed(user_allergens: Iterable[str], dish_allergens: Itera
     d_set = {a.strip().lower() for a in (dish_allergens or []) if a}
     overlap = sorted(u_set.intersection(d_set))
     return (len(overlap) == 0), overlap
+
+
+ALLERGEN_WORDS = {
+    "peanut": "peanuts?|nuts", "tree_nut": "tree ?nuts?|nuts|cashews?|almonds?",
+    "dairy": "dairy|milk|lactose", "gluten": "gluten|wheat", "egg": "eggs?",
+    "soy": "soya?", "shellfish": "shellfish|prawns?|shrimps?",
+}
+
+
+def allergens_in_text(text: str) -> set:
+    """Allergens the user rules out in chat, e.g. 'no peanuts' or 'dairy free'."""
+    found = set()
+    for name, words in ALLERGEN_WORDS.items():
+        pat = rf"\b(?:no|without|avoid|allergic to|allergy to|can'?t (?:eat|have)|cannot (?:eat|have))\s+(?:any\s+)?(?:{words})\b|\b(?:{words})[ -](?:free|allergy)\b"
+        if re.search(pat, text.lower()):
+            found.add(name)
+    return found
 
 
 def compute_cart_hash(items: List[dict]) -> str:

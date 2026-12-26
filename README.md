@@ -16,3 +16,40 @@
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
+
+   Copy-Item .env.example .env   # then fill in the values
+cd backend
+python seed.py
+uvicorn main:app
+```
+Open http://localhost:8000. Settings: `DATABASE_URL`, `JWT_SECRET`, `GEMINI_API_KEY`, `GEMINI_MODEL`.
+
+## Test token and MCP
+```bash
+curl -X POST http://localhost:8000/api/eval/token -H "Content-Type: application/json" \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+```
+Connect MCP Inspector to `/mcp` (Streamable HTTP) with header `Authorization: Bearer <token>`.
+
+## Evals
+`python evals/run_evals.py`
+
+## Eval results
+40 sample intents, `gemini-3.5-flash-lite`, single-turn.
+
+| Metric | First full run | Latest run |
+|---|---|---|
+| Task success | 82.5% (33/40) | 100% (40/40) |
+| Constraint violations | 0 | 0 |
+| Avg tool calls | 2.92 | 3.0 |
+| Avg latency | 9.6 s | 10.7 s |
+| Est. cost per run | not recorded | ~$0.12 |
+
+First-run failures: three intents ran out of agent steps after repeated
+searches, and four hit API rate limits. Fix: searches are capped at two per
+message and the last step must reply in text. The first run also used a
+different model setting (`gemini-2.5-flash`).
+
+Scoring is rule-based (diet, allergens, budget, no unconfirmed order, an answer
+was given, a question was asked where expected). It does not verify that every
+reply is factually correct. Multi-turn flows are tested by hand.
