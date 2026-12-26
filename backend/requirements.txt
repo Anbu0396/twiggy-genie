@@ -7,3 +7,4 @@ python-dotenv
 PyJWT
 httpx
 mcp==1.30.0
+psycopg[binary]
